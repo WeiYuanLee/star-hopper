@@ -2,6 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Star Hopper 跳躍星際</title>
+<link rel="preload" as="image" href="hopper-atlas.webp">
 <script src="https://www.youtube.com/game_api/v1"></script>
 <style>
 :root{--ink:#071329;--edge:#375769;--teal:#42d5d2;--cream:#fff1ce;--gold:#ffd15c;--orange:#ff8c20}
@@ -14,14 +15,14 @@ body{background:radial-gradient(ellipse at 50% 35%,#192b4c 0,#090d22 66%)}
 #stage{position:relative;flex:1;min-height:0;width:100%;display:flex;justify-content:center;overflow:hidden}
 canvas{display:block;background:#0b1233}
 #overlay{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;overflow:auto;background:linear-gradient(180deg,#07132915,#07132988 45%,#071329f5);padding:14px;touch-action:pan-y}
-.card{width:100%;max-width:430px;max-height:100%;overflow-y:auto;touch-action:pan-y;scrollbar-width:thin;display:flex;flex-direction:column;gap:12px;padding:8px 0 16px;text-align:center}
+.card{width:100%;max-width:430px;max-height:100%;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;scrollbar-width:thin;display:flex;flex-direction:column;gap:12px;padding:8px 0 16px;text-align:center}
 .menu-top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:35px}
 .menu-top .stat{font-size:12px;padding:6px 11px;color:var(--gold)}.menu-top .stat b{font-size:14px}
-.hero{position:relative;isolation:isolate;min-height:clamp(145px,29vh,245px);display:grid;grid-template-columns:1fr 1fr;align-items:center;text-align:left;padding:4px 4px 0}
-.hero:before{content:"";position:absolute;width:76%;aspect-ratio:1;border:1px solid #51c8d640;border-radius:50%;right:-12%;top:-25%;transform:rotate(-25deg) scaleY(.55);z-index:-1;box-shadow:0 0 25px #48bade30}
-.hero-copy{z-index:2}h1{line-height:.85;font-size:clamp(39px,10.7vw,66px);font-weight:1000;letter-spacing:-.065em;text-transform:uppercase;color:var(--cream);text-shadow:0 4px 0 #15294b,0 6px 0 #ff902e,0 9px 12px #0009}
+.hero{position:relative;isolation:isolate;min-height:clamp(145px,29vh,245px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;text-align:left;padding:4px 4px 0}
+.hero:before{content:"";position:absolute;width:76%;aspect-ratio:1;border:1px solid #51c8d640;border-radius:50%;right:0;top:-25%;transform:rotate(-25deg) scaleY(.55);z-index:-1;box-shadow:0 0 25px #48bade30}
+.hero-copy{z-index:2}h1{line-height:.85;font-size:clamp(35px,10.7vw,57px);font-weight:1000;letter-spacing:-.065em;text-transform:uppercase;color:var(--cream);text-shadow:0 4px 0 #15294b,0 6px 0 #ff902e,0 9px 12px #0009}
 h1 span{display:block;color:#ffc95c}.subtitle:empty{display:none}.subtitle{font-weight:800;letter-spacing:.09em;color:var(--teal);font-size:13px;margin-top:13px}.story{font-size:12px;line-height:1.45;color:#cfdeee;margin-top:8px}
-.hero-art{width:140%;margin-left:-20%;aspect-ratio:1;background-image:url('hopper-atlas.webp');background-size:400% 300%;background-position:0 0;filter:drop-shadow(0 8px 12px #0009);align-self:center}
+.hero-art{width:115%;margin-left:-15%;aspect-ratio:1;background-image:url('hopper-atlas.webp');background-size:400% 300%;background-position:0 0;filter:drop-shadow(0 8px 12px #0009);align-self:center}
 #startBtn{width:100%;border-radius:16px;padding:16px 12px;background:linear-gradient(180deg,#ffca52,#ff8d1a 85%);box-shadow:0 5px 0 #b44716, inset 0 2px 0 #fff4ac; color:#16243c;font-size:20px;font-weight:1000;letter-spacing:.01em}
 #startBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #b44716}.small{font-size:11px;line-height:1.5;color:#adc5d6}
 #howto{padding:0 9px}#finalInfo:empty{display:none}#finalInfo{padding:8px;border-radius:9px;background:#112743;border:1px solid #416579;color:#ffd15c;font-weight:800}
@@ -35,8 +36,8 @@ button{border:none;cursor:pointer;color:#16243c;background:linear-gradient(#ffca
 .sprite{display:inline-block;flex-shrink:0;aspect-ratio:1;background-image:url('hopper-atlas.webp');background-size:400% 300%;background-repeat:no-repeat}
 .item-art{width:100%;max-width:61px}.mini{width:20px}.goldCoin{background-position:66.6667% 100%;width:22px;vertical-align:middle}.shopItem .goldCoin{width:15px}.hidden{display:none!important}
 #hudItem{position:absolute;left:12px;top:63px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}.power{background:#10253de8;border:1px solid #408a9a;border-radius:9px;padding:2px 5px;display:flex;align-items:center;gap:2px;font-size:11px;color:#fff2cf;font-weight:800}.power .sprite{width:26px}
-@media (max-height:590px){.card{gap:8px}.hero{min-height:115px}.hero-art{width:112%;margin-left:-5%;max-height:150px}.story{font-size:11px}.shop-shell{padding:8px}.item-art{max-width:48px}#startBtn{padding:12px}.shop-head{margin-bottom:5px}}
-@media (max-width:350px){#overlay{padding:9px}.shop-shell{padding:8px}.shopItem{font-size:9px}.hero-art{width:125%;margin-left:-15%}.stat{padding:5px 8px}.stat b{font-size:16px}#bar{gap:4px;padding:8px}}
+@media (max-height:590px){.card{gap:8px}.hero{min-height:115px}.hero-art{width:105%;margin-left:-5%;max-height:150px}.story{font-size:11px}.shop-shell{padding:8px}.item-art{max-width:48px}#startBtn{padding:12px}.shop-head{margin-bottom:5px}}
+@media (max-width:350px){#overlay{padding:9px}.shop-shell{padding:8px}.shopItem{font-size:9px}.hero-art{width:115%;margin-left:-15%}.stat{padding:5px 8px}.stat b{font-size:16px}#bar{gap:4px;padding:8px}}
 </style></head><body>
 <div id="wrap">
 <div id="bar" class="hidden"><div class="stat score"><b id="score">0</b><small>m</small></div><span id="zone"></span><div class="stat"><span class="sprite goldCoin"></span><b id="goldHud">0</b></div><button class="ghost" id="muteBtn" aria-label="Toggle sound">🔊</button><div id="hudItem"></div></div>
