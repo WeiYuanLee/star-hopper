@@ -120,7 +120,6 @@ function applyItem(k,quiet){if(k==="rocket")active.rocket=2.2;else if(k==="prope
 if(!quiet){floats.push({x:player.x,y:player.y-50,txt:t().items[k],life:1.2});beep(880,.18,"sine",.15);beep(1174,.2,"sine",.12,.08);}}
 function start(){pointerX=null;reset();state="playing";document.getElementById("overlay").classList.add("hidden");document.getElementById("bar").classList.remove("hidden");beep(660,.12);}
 function gameOver(){state="over";const m=Math.floor(maxH)+scoreBonus;if(m>best)best=m;saveAll();YT.sendScore(best);YT.maybeInterstitial();
-document.getElementById("finalInfo").textContent=t().gameover+" · "+m+"m · "+t().silver+" ×"+silverRun+" · "+t().gold+" ×"+goldRun;
 document.getElementById("overlay").classList.remove("hidden");document.getElementById("bar").classList.add("hidden");renderUI();beep(392,.4,"triangle",.15);}
 function update(dt){if(state!=="playing"||paused)return;
 let ax=0;if(keys.ArrowLeft||keys.KeyA)ax-=1;if(keys.ArrowRight||keys.KeyD)ax+=1;
@@ -263,7 +262,8 @@ items.forEach(it=>{const y=it.y+Math.sin(performance.now()/300+it.x)*3;ctx.save(
 if(player)drawHopper();
 ctx.font="800 15px system-ui";ctx.textAlign="center";
 floats.forEach(f=>{ctx.globalAlpha=Math.min(1,f.life);ctx.fillStyle="#ffd34d";ctx.fillText(f.txt,f.x,f.y);ctx.globalAlpha=1;});}
-function renderUI(){document.title=t().title;document.getElementById("subtitle").textContent=t().title==="Star Hopper"?"":t().title.replace("Star Hopper ","");
+function renderUI(){document.title=t().title;
+document.getElementById("finalInfo").textContent=state==="over"?t().gameover+" · "+(Math.floor(maxH)+scoreBonus)+"m · "+t().silver+" ×"+silverRun+" · "+t().gold+" ×"+goldRun:"";document.getElementById("subtitle").textContent=t().title==="Star Hopper"?"":t().title.replace("Star Hopper ","");
 document.getElementById("story").textContent=t().story;document.getElementById("howto").textContent=t().howto;
 document.getElementById("records").textContent=t().best+" "+best+"m";
 document.getElementById("shopTitle").textContent=t().shop;
